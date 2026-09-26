@@ -3,6 +3,31 @@
   <channel>
     <title>MacCleaner</title>
     <item>
+      <title>1.7.5</title>
+      <pubDate>Sat, 26 Sep 2026 21:38:22 +0200</pubDate>
+      <sparkle:version>18</sparkle:version>
+      <sparkle:shortVersionString>1.7.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <ul>
+        <li>Nettoyage : « Fichiers temporaires » ne touche plus qu'aux vrais dossiers temporaires (les données persistantes de /var/folders sont préservées) ; la Corbeille et les installeurs ne sont plus cochés par défaut ; les installeurs (.dmg, .iso, .pkg) passent par la Corbeille ; la confirmation annonce ce qui est irréversible.</li>
+        <li>Désinstallateur : l'app est retirée avant ses fichiers (rien n'est effacé si le mot de passe est annulé) ; les données des apps sœurs (Chrome Canary, Beta…) ne sont plus sélectionnées.</li>
+        <li>Doublons, gros fichiers, carte du disque : les fichiers internes aux apps ne sont plus proposés ; confirmation avant mise à la Corbeille depuis la carte ; liens durs et clones APFS comptés à leur vraie valeur ; mémoire stable sur les gros fichiers.</li>
+        <li>Chiffres : espace libéré mesuré réellement (plus de « Zéro ko libérés »), « Libéré ce mois-ci » sans double comptage, tailles de dossiers complètes sur la page Espace disque, RAM par app mesurée par empreinte réelle, pression mémoire lue du noyau.</li>
+        <li>Stabilité : plus de plantage sur la page Démarrage ; annuler un scan l'arrête vraiment ; les pages gardent leur état entre deux visites ; une seule fenêtre principale.</li>
+        <li>Interface : textes restants traduits, pluriels corrects, contrastes et accessibilité (VoiceOver, clavier) améliorés, état explicite quand l'autorisation Finder manque.</li>
+        <li>Corbeille : mesurée sur le disque, dossiers compris (le Finder ignorait les dossiers et comptait des tailles logiques) ; une Corbeille non vide est vidée même si sa taille n'a pas pu être mesurée ; ce qui est mis à la Corbeille n'est plus annoncé comme « libéré ».</li>
+        <li>Sûreté : le dossier temporaire lui-même n'est jamais supprimé ; les bases de données en cours d'usage sont protégées aussi en nettoyage manuel ; la carte du disque ne détaille plus les documents-paquets (Keynote, Logic…) ni les apps ; la suppression définitive d'une app vérifie en root qu'il s'agit bien de l'app confirmée ; un dossier absent n'est plus signalé comme « protégé ».</li>
+        <li>Fiabilité : quitter une page pendant son chargement n'affiche plus un résultat tronqué (navigateurs, agents, instantanés, sauvegardes iOS) ; les liens durs comptent pour zéro ; mémoire « ≈ » pour les processus d'autres utilisateurs ; titres des boutons sur une ligne ; bouton actif lisible pendant la progression ; l'appcast annonce la version minimale de macOS du projet.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/s3bln/maccleaner-releases/releases/download/v1.7.5/MacCleaner-1.7.5.dmg"
+        sparkle:edSignature="fLGXX69O1/BQ3EEArnHkqxAIE6WeKpeHtypLUF788LYUcaUF+3rNYnilrMohs1D6Lb+6MVZa9xmAEBLy1G/eDw=="
+        length="3167914"
+        type="application/octet-stream"/>
+    </item>
+    <item>
       <title>1.7.4</title>
       <pubDate>Sun, 12 Jul 2026 16:10:31 +0200</pubDate>
       <sparkle:version>17</sparkle:version>
