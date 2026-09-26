@@ -3,6 +3,23 @@
   <channel>
     <title>MacCleaner</title>
     <item>
+      <title>1.7.6</title>
+      <pubDate>Sat, 26 Sep 2026 22:07:28 +0200</pubDate>
+      <sparkle:version>19</sparkle:version>
+      <sparkle:shortVersionString>1.7.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <ul>
+        <li>Démarrage : la page liste aussi les **éléments d'ouverture à la session** (les apps que macOS lance à la connexion, comme Peakto ou CleanShot X), avec un interrupteur pour les retirer ou les remettre. L'autorisation « System Events » n'est demandée qu'à l'ouverture de cette section, jamais au lancement de l'app. Les extensions et agents intégrés aux apps restent gérés par macOS (lien vers les Réglages Système). Le compteur du tableau de bord devient « actifs au démarrage » et les inclut.</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/s3bln/maccleaner-releases/releases/download/v1.7.6/MacCleaner-1.7.6.dmg"
+        sparkle:edSignature="Ud3skrKzwPPgdNqSN9I9Pml0rsIZKSbhu0fhOX8fPixfdGpIEbV6tSqoTlUpyG3khfgyeDl6KgD3YOJLft6TBQ=="
+        length="3235154"
+        type="application/octet-stream"/>
+    </item>
+    <item>
       <title>1.7.5</title>
       <pubDate>Sat, 26 Sep 2026 21:38:22 +0200</pubDate>
       <sparkle:version>18</sparkle:version>
