@@ -3,6 +3,108 @@
   <channel>
     <title>MacCleaner</title>
     <item>
+      <title>1.8.1</title>
+      <pubDate>Thu, 31 Dec 2026 18:05:44 +0100</pubDate>
+      <sparkle:version>21</sparkle:version>
+      <sparkle:shortVersionString>1.8.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <p>Cette version corrige ce que l'audit complet du 30/12/2026 a trouvé. En cas de doute, MacCleaner laisse maintenant l'élément en place, ou le propose décoché.</p>
+        <h3>Nettoyage</h3>
+        <ul>
+        <li>Fichiers temporaires : MacCleaner les supprimait dès 2 heures, fichier par fichier, et une app ouverte pouvait perdre une partie de son dossier de travail. Le délai est maintenant de 3 jours, celui de macOS, et un dossier part en entier ou reste entier : il reste si un seul de ses fichiers, même caché, a été écrit depuis ou porte une date de lecture récente (macOS ne note pas toutes les lectures), si un programme l'utilise ou si MacCleaner ne peut pas tout y supprimer.</li>
+        <li>Nettoyage automatique : même règle. Un cache n'est plus amputé de ses vieux fichiers, et celui d'une app ouverte reste en place. Les textes disent « non modifiés depuis 30 jours » : un cache seulement lu compte comme non modifié.</li>
+        <li>Caches utilisateur : restent aussi en place les données locales de Deno, les fichiers que rclone n'a pas encore envoyés, les documents de récupération d'InDesign, le profil du navigateur de Playwright MCP et les navigateurs installés par Playwright et Cypress. La confirmation ne promet plus que tout se recrée : certains outils devront retélécharger leurs fichiers.</li>
+        <li>Corbeille : elle est mesurée quand la confirmation s'ouvre, puis juste avant d'être vidée. Si elle contient plus d'éléments qu'annoncé, elle n'est pas vidée et MacCleaner vous le dit. La Corbeille d'iCloud Drive est comptée.</li>
+        <li>Un cache disparaît d'un coup, ou reste entier : un arrêt forcé ou un fichier verrouillé ne laisse plus une moitié de cache à sa place. Un programme lancé depuis un cache garde son dossier.</li>
+        <li>Cache npm/pnpm : les paquets que pnpm garde installés dans son magasin ne sont plus supprimés ; les outils installés avec <code>pnpm add -g</code> marchent encore après un nettoyage.</li>
+        <li>Chiffres : un fichier compressé par macOS comptait 0 dans la Corbeille, et un fichier cloné comptait en entier dans l'espace libéré. Chacun compte maintenant ce que sa suppression rend ; un fichier qui garde un autre nom ailleurs (lien dur) ne rend rien. Le cache d'une app ouverte pendant le nettoyage reste en place, et n'est plus compté comme libéré.</li>
+        <li>Confirmation : le montant supprimé et le montant déplacé vers la Corbeille (installeurs) sont séparés.</li>
+        </ul>
+        <h3>Désinstallateur</h3>
+        <ul>
+        <li>Une autre copie de l'app, ou une app du même éditeur ou du même nom rangée hors d'Applications, est prise en compte quand macOS la connaît (Spotlight, services de lancement) : les données qu'elles peuvent partager ne sont plus cochées.</li>
+        <li>Un dossier qui contient vos documents, une autre application, un jeu ou une bibliothèque arrive décoché, et la ligne le dit. De même quand une app d'un autre éditeur porte le même nom.</li>
+        <li>Après une erreur ou un délai du Finder, MacCleaner vérifie sur le disque si l'app est vraiment partie avant de conclure.</li>
+        <li>Les messages sont justes pour une app verrouillée, refusée par macOS, déjà absente, ou qui est un lien. « Réinstallable depuis l'App Store » n'apparaît que pour une app qui en vient.</li>
+        <li>Un widget ou une extension qui tourne ne bloque plus la désinstallation.</li>
+        <li>La liste des apps est relue à chaque ouverture de la page. Si elle change pendant que vous confirmez, rien n'est supprimé et la page le dit. Une fois la désinstallation confirmée, les cases et l'option « Supprimer définitivement » sont verrouillées.</li>
+        </ul>
+        <h3>Résidus</h3>
+        <ul>
+        <li>Ce qui peut contenir vos données ou vos réglages n'est plus jamais coché d'avance. Seuls les caches, les journaux et les états de fenêtres peuvent l'être.</li>
+        <li>Juste avant de déplacer, MacCleaner cherche de nouveau l'application et relit les fichiers. Ce qui a changé, ou retrouvé son application, reste en place, et la page le dit.</li>
+        <li>Les données de plusieurs outils en ligne de commande (Swift Package Manager, Vercel, llm, Poetry…), des apps iOS installées, de l'élément sécurisé du Mac et des sauvegardes d'iPhone ne sont plus proposées.</li>
+        <li>Un très gros dossier, impossible à lire jusqu'au bout, compte comme récent.</li>
+        <li>La carte affiche la taille trouvée ; la taille cochée est au-dessus des boutons. Deux applications du même nom ont chacune leur ligne, avec leur identifiant.</li>
+        <li>Une case décochée le reste après une nouvelle analyse, tant que l'app est ouverte. La simulation n'annonce plus un déplacement.</li>
+        </ul>
+        <h3>Doublons</h3>
+        <ul>
+        <li>Présélection : une copie rangée dans un autre dossier que la copie gardée était cochée d'avance, alors qu'elle peut servir à un autre projet ou être une sauvegarde. Seules le sont maintenant les copies du même dossier qui portent le nom de la copie gardée avec une marque de copie (« photo copie.jpg », « photo (1).jpg », « photo 2.jpg ») : deux images identiques d'une série (« DSC_0001 », « DSC_0002 ») ne sont plus cochées. La confirmation prévient si vous cochez une copie d'un autre dossier. Quand rien n'est coché, la page le dit et le bouton de la Corbeille reste inactif. Un bouton « Aucun » décoche tout, et une copie décochée le reste à l'analyse suivante, tant que l'app est ouverte.</li>
+        <li>Juste avant la Corbeille, seul le début des fichiers était relu. Un fichier touché depuis l'analyse est maintenant comparé en entier, et cette comparaison peut être annulée. Deux chemins qui mènent au même fichier ne sont jamais pris pour deux copies.</li>
+        <li>Copie gardée : une copie personnelle passe avant une copie partagée. Une copie qui porte un commentaire du Finder ou une branche de ressources absents de la copie gardée n'est plus cochée d'avance.</li>
+        <li>Un fichier illisible, de même taille qu'un autre, est compté dans le résultat partiel.</li>
+        </ul>
+        <h3>Gros fichiers et Carte du disque</h3>
+        <ul>
+        <li>Un fichier réécrit ou remplacé depuis l'analyse reste en place, et la page le dit.</li>
+        <li>Carte : un dossier dans lequel un disque, une image disque ou un partage réseau est monté n'est plus proposé à la Corbeille. Un élément disparu depuis l'analyse est signalé et sa tuile retirée.</li>
+        <li>L'intérieur des projets et des machines virtuelles (Logic, Parallels, UTM…) n'est plus proposé, même si leur app n'est pas installée. Les photothèques iPhoto, Lightroom et Capture One sont protégées comme celle de Photos.</li>
+        </ul>
+        <h3>Doublons, Gros fichiers et Espace disque</h3>
+        <ul>
+        <li>Un dossier déplacé sur un autre disque et remplacé par un lien était ignoré sans rien dire. La page l'indique maintenant.</li>
+        <li>Doublons et Gros fichiers : un clone mis à la Corbeille s'affichait « Zéro Ko déplacé ». La ligne dit ce qui est parti, puis ce que vider la Corbeille libérerait.</li>
+        <li>Instantanés locaux : une lecture en échec affichait « Aucun instantané local ». La section dit maintenant « Lecture impossible », avec la raison et un bouton « Réessayer ».</li>
+        </ul>
+        <h3>Navigateurs</h3>
+        <ul>
+        <li>Safari : l'historique des autres profils (Safari 17 et suivants) restait en place. Il part maintenant avec la ligne Historique. Un profil synchronisé par iCloud est laissé, et la page le dit ; la ligne Cookies dit que ceux des autres profils peuvent rester.</li>
+        <li>Une base de cookies ou d'historique part maintenant avec ses fichiers journaux : « Remettre » pouvait rendre une base incomplète.</li>
+        <li>Un navigateur rouvert pendant le nettoyage garde le reste de ses données, et la ligne d'état le nomme.</li>
+        <li>Les caches des navigateurs gardent ce que garde la page Nettoyage : données CloudKit, téléchargements en cours, mises à jour en attente, dossiers qu'une app tient ouverts.</li>
+        <li>La confirmation nomme chaque navigateur et ce qui en part, et sépare ce qui est effacé directement de ce qui va à la Corbeille.</li>
+        </ul>
+        <h3>Sauvegardes iOS et pièces jointes Mail</h3>
+        <ul>
+        <li>Un dossier de sauvegarde sans données pouvait passer pour la plus récente, et la seule sauvegarde utile de l'appareil était alors présélectionnée. Il est maintenant « Inachevée » et ne protège plus rien.</li>
+        <li>Une nouvelle analyse (⌘R) est refusée pendant une mise à la Corbeille : elle faussait le total des pièces jointes.</li>
+        <li>Un dossier que macOS refuse de lire n'est plus présenté comme « aucune sauvegarde » ou « aucune pièce jointe ».</li>
+        </ul>
+        <h3>Mémoire</h3>
+        <ul>
+        <li>« Quitter » un programme sans fenêtre l'arrêtait tout de suite, alors que la confirmation annonçait une fermeture propre. Elle dit maintenant qu'il sera arrêté sans pouvoir proposer d'enregistrer et, pour un groupe, ce que deviennent ses autres processus.</li>
+        <li>Des composants de macOS (partage, accessibilité, XProtect) avaient un bouton « Quitter ». Ils n'en ont plus.</li>
+        <li>Dans un groupe, un processus sans bouton « Quitter » recevait quand même la demande. Il ne reçoit plus rien.</li>
+        <li>Une app effacée du disque pendant qu'elle tournait était dite « ne tourne plus ». Elle peut maintenant être quittée.</li>
+        </ul>
+        <h3>Démarrage</h3>
+        <ul>
+        <li>Quand deux fichiers portent le même nom interne, couper l'un coupe l'autre : les deux lignes le montrent maintenant aussitôt.</li>
+        </ul>
+        <h3>Interface</h3>
+        <ul>
+        <li>Au deuxième lancement, la question sur la recherche des mises à jour prenait la place de la fenêtre principale, qui ne s'ouvrait plus. Cette question vient maintenant après la fenêtre.</li>
+        <li>Pièces jointes Mail : la page devenait blanche dès que des pièces jointes étaient trouvées. Le Désinstallateur pouvait aussi se décaler vers le haut, avec la barre latérale, pour une app Apple ou une app ouverte.</li>
+        <li>Dans une petite fenêtre, les boutons « Déplacer vers la Corbeille » de Gros fichiers et de Doublons affichent leur montant en entier, et le titre d'un bouton ne touche plus ses bords. Page Nettoyage : l'interrupteur « Dev » affiche toujours son nom.</li>
+        <li>Mode sombre, macOS 13 à 15 : le texte rouge et la couleur d'accent sont plus clairs, donc lisibles.</li>
+        <li>macOS 13 : l'icône de la page Performances était vide.</li>
+        <li>Écran de bienvenue : sans accès au Finder, la Corbeille peut afficher « Autorisation requise », pas « 0 Ko ».</li>
+        </ul>
+        <h3>Mises à jour</h3>
+        <ul>
+        <li>Sécurité : le composant de mise à jour Sparkle passe à la version 2.11.2.</li>
+        <li>Sécurité : MacCleaner refuse toute mise à jour livrée en paquet d'installation (<code>.pkg</code>). Les siennes sont toujours des images disque (<code>.dmg</code>).</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://github.com/s3bln/maccleaner-releases/releases/download/v1.8.1/MacCleaner-1.8.1.dmg"
+        sparkle:edSignature="LFWUdOuFVO/2+vxSuXhvJNfM+zMQ9rlM53xwwcD65wTKx7fTdjjvbwEHYWGUtpE+45tdfIEEWVNpUEl6dDWQDw=="
+        length="4493365"
+        type="application/octet-stream"/>
+    </item>
+    <item>
       <title>1.8.0</title>
       <pubDate>Thu, 01 Oct 2026 07:45:12 +0200</pubDate>
       <sparkle:version>20</sparkle:version>
